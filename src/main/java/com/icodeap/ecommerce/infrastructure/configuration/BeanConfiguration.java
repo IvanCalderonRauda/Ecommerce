@@ -4,12 +4,14 @@ import com.icodeap.ecommerce.application.repository.OrderProductRepository;
 import com.icodeap.ecommerce.application.repository.OrderRepository;
 import com.icodeap.ecommerce.application.repository.ProductRepository;
 import com.icodeap.ecommerce.application.repository.StockRepository;
+import com.icodeap.ecommerce.application.repository.UserRepository;
 import com.icodeap.ecommerce.application.service.CartService;
 import com.icodeap.ecommerce.application.service.OrderProductService;
 import com.icodeap.ecommerce.application.service.OrderService;
 import com.icodeap.ecommerce.application.service.ProductService;
 import com.icodeap.ecommerce.application.service.StockService;
 import com.icodeap.ecommerce.application.service.UploadFile;
+import com.icodeap.ecommerce.application.service.UserService;
 import com.icodeap.ecommerce.application.service.ValidateStock;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -51,5 +53,10 @@ public class BeanConfiguration {
     @Scope(value = WebApplicationContext.SCOPE_SESSION, proxyMode = ScopedProxyMode.TARGET_CLASS)
     public CartService cartService(){
         return new CartService();
+    }
+
+    @Bean
+    public UserService userService(UserRepository userRepository){
+        return new UserService(userRepository);
     }
 }
