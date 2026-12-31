@@ -5,6 +5,7 @@ import com.icodeap.ecommerce.domain.ItemCart;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -31,5 +32,11 @@ public class CartController {
         model.addAttribute("items", cartService.getItemCarts());
         model.addAttribute("total", cartService.getTotalCart());
         return "user/cart/cart";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteProductCart(@PathVariable Integer id) {
+        cartService.removeItemCart(id);
+        return "redirect:/cart";
     }
 }

@@ -59,7 +59,7 @@
                   <td th:text="${item.price}">Precio</td>
                   <td th:text="${item.quantity}">Cantidad</td>
                   <td th:text="${item.totalPrice}">Total</td>
-                  <td><a href="#" class="btn btn-danger">Quitar</a></td>
+                  <td><a th:href="@{/cart/delete/{id} (id = ${item.idProduct})}" class="btn btn-danger">Quitar</a></td>
                 </tr>
               </tbody>
             </table>
