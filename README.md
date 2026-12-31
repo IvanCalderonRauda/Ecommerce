@@ -2,7 +2,7 @@
 
 Tienda en línea desarrollada con **Java y Spring Boot**, con vistas renderizadas en el servidor mediante **Thymeleaf** y persistencia en **PostgreSQL**. Es un proyecto de que estoy desarrollando para un amigo y me ha ayudado a practicar y aprender cosas nuevas del desarrollo FullStack: desde el modelado de datos hasta la interfaz de usuario.
 
-> 🚧 **Estado del proyecto:** en desarrollo (~40% de avance aproximadamente). Estoy construyendo y mejorando funcionalidades de forma continua.
+> 🚧 **Estado del proyecto:** en desarrollo (~60% de avance aproximadamente). Estoy construyendo y mejorando funcionalidades de forma continua.
 
 ## ✨ Funcionalidades actuales
 
