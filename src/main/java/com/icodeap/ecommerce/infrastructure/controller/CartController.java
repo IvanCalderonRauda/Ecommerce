@@ -3,6 +3,8 @@ package com.icodeap.ecommerce.infrastructure.controller;
 import com.icodeap.ecommerce.application.service.CartService;
 import com.icodeap.ecommerce.domain.ItemCart;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -21,5 +23,13 @@ public class CartController {
         cartService.addItemCart(itemCart);
         System.out.println(cartService.getItemCarts());
         return "redirect:/home/productdetail/" + itemCart.getIdProduct();
+    }
+
+    @GetMapping
+    public String showCart(Model model) {
+        System.out.println(cartService.getItemCarts());
+        model.addAttribute("items", cartService.getItemCarts());
+        model.addAttribute("total", cartService.getTotalCart());
+        return "user/cart/cart";
     }
 }
