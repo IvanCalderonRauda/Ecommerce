@@ -13,6 +13,7 @@ import com.icodeap.ecommerce.application.service.ProductService;
 import com.icodeap.ecommerce.application.service.RegistrationService;
 import com.icodeap.ecommerce.application.service.StockService;
 import com.icodeap.ecommerce.application.service.UploadFile;
+import com.icodeap.ecommerce.application.service.UserDetailServiceImpl;
 import com.icodeap.ecommerce.application.service.UserService;
 import com.icodeap.ecommerce.application.service.ValidateStock;
 import org.springframework.context.annotation.Bean;
@@ -70,5 +71,10 @@ public class BeanConfiguration {
     @Bean
     public LoginService loginService(UserService userService){
         return new LoginService(userService);
+    }
+
+    @Bean
+    public UserDetailServiceImpl userDetailService(UserService userService){
+        return new UserDetailServiceImpl(userService);
     }
 }
