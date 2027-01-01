@@ -20,6 +20,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.context.WebApplicationContext;
 
 @Configuration
@@ -64,8 +65,8 @@ public class BeanConfiguration {
     }
 
     @Bean
-    public RegistrationService registrationService(UserService userService){
-        return new RegistrationService(userService);
+    public RegistrationService registrationService(UserService userService, PasswordEncoder passwordEncoder){
+        return new RegistrationService(userService, passwordEncoder);
     }
 
     @Bean
