@@ -21,8 +21,8 @@
 
 <body>
 
-    <div th:if="${session.iduser == null}" th:insert = "~{user/template_user.html::header}"></div>
-    <div th:if="${session.iduser != null}" th:insert = "~{user/template_user.html::headerLogged}"></div>
+    <div th:if="${iduser == null}" th:insert = "~{user/template_user.html::header}"></div>
+    <div th:if="${iduser != null}" th:insert = "~{user/template_user.html::headerLogged}"></div>
 
     <!-- Page Content -->
     <div class="container">

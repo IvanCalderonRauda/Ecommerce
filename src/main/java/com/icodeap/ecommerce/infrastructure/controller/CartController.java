@@ -2,6 +2,7 @@ package com.icodeap.ecommerce.infrastructure.controller;
 
 import com.icodeap.ecommerce.application.service.CartService;
 import com.icodeap.ecommerce.domain.ItemCart;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,8 +28,9 @@ public class CartController {
     }
 
     @GetMapping
-    public String showCart(Model model) {
+    public String showCart(Model model, HttpSession httpSession) {
         System.out.println(cartService.getItemCarts());
+        model.addAttribute("iduser", httpSession.getAttribute("iduser"));
         model.addAttribute("items", cartService.getItemCarts());
         model.addAttribute("total", cartService.getTotalCart());
         return "user/cart/cart";

@@ -13,12 +13,14 @@ import com.icodeap.ecommerce.application.service.ProductService;
 import com.icodeap.ecommerce.application.service.RegistrationService;
 import com.icodeap.ecommerce.application.service.StockService;
 import com.icodeap.ecommerce.application.service.UploadFile;
+import com.icodeap.ecommerce.application.service.UserDetailServiceImpl;
 import com.icodeap.ecommerce.application.service.UserService;
 import com.icodeap.ecommerce.application.service.ValidateStock;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.context.WebApplicationContext;
 
 @Configuration
@@ -63,12 +65,17 @@ public class BeanConfiguration {
     }
 
     @Bean
-    public RegistrationService registrationService(UserService userService){
-        return new RegistrationService(userService);
+    public RegistrationService registrationService(UserService userService, PasswordEncoder passwordEncoder){
+        return new RegistrationService(userService, passwordEncoder);
     }
 
     @Bean
-    public LoginService loginService(UserService userService){
-        return new LoginService(userService);
+    public LoginService loginService(UserService userService, PasswordEncoder passwordEncoder){
+        return new LoginService(userService, passwordEncoder);
+    }
+
+    @Bean
+    public UserDetailServiceImpl userDetailService(UserService userService){
+        return new UserDetailServiceImpl(userService);
     }
 }
