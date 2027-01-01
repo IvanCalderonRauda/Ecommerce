@@ -1,6 +1,7 @@
 package com.icodeap.ecommerce.infrastructure.mapper;
 
 import com.icodeap.ecommerce.domain.User;
+import com.icodeap.ecommerce.infrastructure.dto.UserDTO;
 import com.icodeap.ecommerce.infrastructure.entity.UserEntity;
 import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
@@ -31,5 +32,7 @@ public interface UserMapper {
 
     @InheritInverseConfiguration
     UserEntity toUserEntity(User user);
+
+    User toUser(UserDTO userDTO);
 
 }
