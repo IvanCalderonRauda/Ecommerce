@@ -6,6 +6,7 @@ import com.icodeap.ecommerce.infrastructure.dto.UserDTO;
 import com.icodeap.ecommerce.infrastructure.mapper.UserMapper;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,17 +25,22 @@ public class RegistrationController {
     }
 
     @GetMapping
-    public String showRegister() {
+    public String showRegister(Model model) {
+        model.addAttribute("userDTO", new UserDTO());
         return "register";
     }
 
     @PostMapping
-    public String createUser(@Valid UserDTO userDTO, BindingResult bindingResult) {
+    public String createUser(@Valid UserDTO userDTO, BindingResult bindingResult, Model model) {
         if (bindingResult.hasErrors()) {
+            bindingResult.getFieldErrors().forEach(error ->
+                    System.out.println(error.getField() + ": " + error.getDefaultMessage()));
+            model.addAttribute("userDTO", userDTO);
             return "register";
         }
         User user = userMapper.toUser(userDTO);
         registrationService.createUser(user);
-        return "redirect:/home";
+        model.addAttribute("mensaje", "Usuario registrado correctamente");
+        return "register";
     }
 }

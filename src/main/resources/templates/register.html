@@ -55,45 +55,56 @@
         </div>
       </div>
     </div>
-    <form th:action="@{/register}" method="post">
+    <div class="alert alert-success" role="alert" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <form th:action="@{/register}" th:object="${userDTO}" method="post">
+      <div class="alert alert-danger" role="alert" th:if="${#fields.hasAnyErrors()}">
+        Revise los errores en el formulario
+      </div>
       <div class="form-group">
         <label for="username">Usuario:</label> <input type="text"
-          class="form-control" id="username" name="username"
+          class="form-control" th:field="*{username}"
           placeholder="Ingrese su usuario" autocomplete="off">
+        <div class="text-danger" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
       </div>
 
       <div class="form-group">
         <label for="firstName">Nombres:</label> <input type="text"
-          class="form-control" id="firstName" name="firstName"
+          class="form-control" th:field="*{firstName}"
           placeholder="Ingrese sus nombres" autocomplete="off">
+        <div class="text-danger" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
       </div>
 
       <div class="form-group">
         <label for="lastName">Apellidos:</label> <input type="text"
-          class="form-control" id="lastName" name="lastName"
+          class="form-control" th:field="*{lastName}"
           placeholder="Ingrese sus apellidos" autocomplete="off">
+        <div class="text-danger" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
       </div>
 
       <div class="form-group">
         <label for="email">Email:</label> <input type="email"
-          class="form-control" id="email" name="email"
+          class="form-control" th:field="*{email}"
           placeholder="Ingrese su email" autocomplete="off">
+        <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
       </div>
 
       <div class="form-group">
         <label for="address">Dirección:</label> <input type="text"
-          class="form-control" id="address" name="address"
+          class="form-control" th:field="*{address}"
           placeholder="Ingrese su dirección" autocomplete="off">
+        <div class="text-danger" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
       </div>
       <div class="form-group">
         <label for="cellphone">Teléfono:</label> <input type="text"
-          class="form-control" id="cellphone" name="cellphone"
+          class="form-control" th:field="*{cellphone}"
           placeholder="Ingrese su teléfono" autocomplete="off">
+        <div class="text-danger" th:if="${#fields.hasErrors('cellphone')}" th:errors="*{cellphone}"></div>
       </div>
 
       <div class="form-group">
         <label for="password">Contraseña</label> <input type="password"
-          class="form-control" id="password" name="password" placeholder="Ingrese su contraseña" autocomplete="off">
+          class="form-control" th:field="*{password}" placeholder="Ingrese su contraseña" autocomplete="off">
+        <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
       </div>
       <div class="col-sm-2">
         <button type="submit" class="btn btn-success">Guardar</button>
