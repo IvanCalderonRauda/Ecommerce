@@ -49,6 +49,7 @@ public class OrderController {
     public String summaryOrder(Model model, HttpSession httpSession) {
         Integer iduser = (Integer) httpSession.getAttribute("iduser");
         User user = userService.getUserById(iduser);
+        model.addAttribute("iduser", iduser);
         model.addAttribute("user", user);
         model.addAttribute("items", cartService.getItemCarts());
         model.addAttribute("total", cartService.getTotalCart());

@@ -2,6 +2,7 @@ package com.icodeap.ecommerce.infrastructure.controller;
 
 import com.icodeap.ecommerce.application.service.ProductService;
 import com.icodeap.ecommerce.domain.Product;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,9 +20,10 @@ public class HomeController {
     }
 
     @GetMapping()
-    public String home(Model model){
+    public String home(Model model, HttpSession httpSession){
         Iterable<Product> products = productService.getProducts();
         model.addAttribute("products", products);
+        model.addAttribute("iduser", httpSession.getAttribute("iduser"));
         return "home";
     }
 
