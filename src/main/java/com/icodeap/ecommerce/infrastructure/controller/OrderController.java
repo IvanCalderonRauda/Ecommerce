@@ -13,6 +13,7 @@ import com.icodeap.ecommerce.domain.OrderProduct;
 import com.icodeap.ecommerce.domain.Product;
 import com.icodeap.ecommerce.domain.Stock;
 import com.icodeap.ecommerce.domain.User;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -45,8 +46,9 @@ public class OrderController {
     }
 
     @GetMapping("/summary")
-    public String summaryOrder(Model model) {
-        User user = userService.getUserById(1);
+    public String summaryOrder(Model model, HttpSession httpSession) {
+        Integer iduser = (Integer) httpSession.getAttribute("iduser");
+        User user = userService.getUserById(iduser);
         model.addAttribute("user", user);
         model.addAttribute("items", cartService.getItemCarts());
         model.addAttribute("total", cartService.getTotalCart());
@@ -54,8 +56,9 @@ public class OrderController {
     }
 
     @GetMapping("/save")
-    public String createOrder() {
-        User user = userService.getUserById(1);
+    public String createOrder(HttpSession httpSession) {
+        Integer iduser = (Integer) httpSession.getAttribute("iduser");
+        User user = userService.getUserById(iduser);
         Order order = new Order();
         order.setUserId(user.getId());
         order.setStatus("PAGADO");
