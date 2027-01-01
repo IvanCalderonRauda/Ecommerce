@@ -18,6 +18,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDateTime;
 
@@ -57,7 +58,7 @@ public class OrderController {
     }
 
     @GetMapping("/save")
-    public String createOrder(HttpSession httpSession) {
+    public String createOrder(HttpSession httpSession, RedirectAttributes redirectAttributes) {
         Integer iduser = (Integer) httpSession.getAttribute("iduser");
         User user = userService.getUserById(iduser);
         Order order = new Order();
@@ -86,6 +87,7 @@ public class OrderController {
         }
 
         cartService.removeAllItems();
+        redirectAttributes.addFlashAttribute("iduser", iduser);
         return "redirect:/home";
     }
 }
