@@ -70,8 +70,8 @@ public class BeanConfiguration {
     }
 
     @Bean
-    public LoginService loginService(UserService userService){
-        return new LoginService(userService);
+    public LoginService loginService(UserService userService, PasswordEncoder passwordEncoder){
+        return new LoginService(userService, passwordEncoder);
     }
 
     @Bean
