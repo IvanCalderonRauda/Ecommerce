@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 public interface UserRepository {
     Iterable<User> getUsers();
     User getUserById(Integer id);
+    User findByUsername(String username);
     User saveUser(User user);
     void deleteUserById(Integer id);
 }

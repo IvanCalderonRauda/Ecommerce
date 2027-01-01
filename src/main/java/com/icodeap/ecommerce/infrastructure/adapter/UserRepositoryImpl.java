@@ -32,6 +32,11 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    public User findByUsername(String username) {
+        return userMapper.toUser(userCrudRepository.findByUsername(username));
+    }
+
+    @Override
     public User saveUser(User user) {
         return userMapper.toUser(userCrudRepository.save(userMapper.toUserEntity(user)));
     }
